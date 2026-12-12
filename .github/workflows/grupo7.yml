@@ -3,7 +3,7 @@ name: Grupo 7
 on:
   push:
     branches:
-      - main
+      - master
 
 env:
   CURSO: "Herramientas de Desarrollo"
