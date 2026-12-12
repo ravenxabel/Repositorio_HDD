@@ -1,0 +1,41 @@
+name: Grupo 7
+
+on:
+  push:
+    branches:
+      - master
+
+env:
+  CURSO: "Herramientas de Desarrollo"
+  UNIVERSIDAD: "Universidad Tecnologica del Peru"
+  MOSTRAR_DESPEDIDA: "true"
+
+jobs:
+  ejecucion-workflow-grupo7:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Prueba de mensajes
+        run: |
+          echo "¡Hola Grupo 7! Bienvenidos a la ejecución del workflow en GitHub Actions."
+
+      - name: Variables creada en el workflow
+        run: |
+          echo "Curso: ${{ env.CURSO }}"
+          echo "Universidad: ${{ env.UNIVERSIDAD }}"
+          echo "Estado de despedida: ${{ env.MOSTRAR_DESPEDIDA }}"
+
+      - name: Variables del entorno del Github Actions
+        run: |
+          echo "Nombre del repositorio: ${{ github.repository }}"
+          echo "Dueño del repositorio: ${{ github.repository_owner }}"
+          echo "Rama ejecutada: ${{ github.ref_name }}"
+
+      - name: Con Despedida
+        if: env.MOSTRAR_DESPEDIDA == 'true'
+        run: |
+          echo "¡Hasta luego Grupo 7! La condicional resultó verdadera."
+
+      - name: Sin despedida
+        if: env.MOSTRAR_DESPEDIDA == 'false'
+        run: |
+          echo "Este mensaje no debe imprimirse."
